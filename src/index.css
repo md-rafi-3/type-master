@@ -1,0 +1,216 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --km-bg: #090D16;
+  --km-surface: #111827;
+  --km-surface-alt: #162033;
+  --km-primary: #06B6D4;
+  --km-secondary: #3B82F6;
+  --km-accent: #22D3EE;
+  --km-text: #F8FAFC;
+  --km-text-muted: #94A3B8;
+  --km-border: #1E293B;
+  --km-btn: #0891B2;
+  --km-key-bg: #1E2433;
+  --km-key-correct: #10B981;
+  --km-key-incorrect: #EF4444;
+  --km-key-locked: #334155;
+  --km-highlight: #22D3EE;
+
+  --km-font-display: 'Outfit', system-ui, sans-serif;
+  --km-font-sans: 'Plus Jakarta Sans', system-ui, sans-serif;
+  --km-font-mono: 'JetBrains Mono', ui-monospace, monospace;
+  --km-radius: 10px;
+}
+
+html,
+body {
+  background-color: var(--km-bg);
+  color: var(--km-text);
+  font-family: var(--km-font-sans);
+  min-height: 100vh;
+}
+
+.font-display {
+  font-family: var(--km-font-display);
+}
+
+.font-mono-km {
+  font-family: var(--km-font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Custom animated gradient & subtle geometric background helpers */
+@keyframes kmGradientShift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.km-bg-animated-gradient {
+  background-size: 220% 220%;
+  animation: kmGradientShift 14s ease infinite;
+}
+
+.km-bg-grid-pattern {
+  background-image:
+    linear-gradient(to right, rgba(148, 163, 184, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(148, 163, 184, 0.06) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+.km-bg-geometric {
+  background-image:
+    radial-gradient(circle at 20% 20%, rgba(6, 182, 212, 0.08) 0%, transparent 45%),
+    radial-gradient(circle at 80% 75%, rgba(59, 130, 246, 0.08) 0%, transparent 45%);
+}
+
+/* ================= 3D MECHANICAL KEYBOARD SIMULATOR ================= */
+.km-keyboard-stage {
+  perspective: 1400px;
+}
+
+.km-keyboard-chassis {
+  transform-style: preserve-3d;
+  transition: transform 220ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 220ms ease;
+  position: relative;
+}
+
+.km-keyboard-chassis-black-aluminum {
+  background: linear-gradient(165deg, #252b3b 0%, #141824 45%, #0c1018 100%);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+}
+
+.km-keyboard-chassis-white-aluminum {
+  background: linear-gradient(165deg, #f1f5f9 0%, #dbe3ed 52%, #cbd5e1 100%);
+  border: 1px solid rgba(15, 23, 42, 0.14);
+}
+
+.km-keyboard-chassis-transparent-acrylic {
+  background: linear-gradient(165deg, rgba(30, 41, 59, 0.65) 0%, rgba(15, 23, 42, 0.55) 100%);
+  backdrop-filter: blur(14px);
+  border: 1px solid rgba(56, 189, 248, 0.28);
+}
+
+.km-keyboard-chassis-minimal-plastic {
+  background: linear-gradient(175deg, #dcd6ca 0%, #c8c0b1 100%);
+  border: 1px solid rgba(41, 37, 36, 0.18);
+}
+
+.km-keyboard-chassis-dark-metallic {
+  background: linear-gradient(160deg, #1b2232 0%, #0f1420 55%, #090c14 100%);
+  border: 1px solid rgba(148, 163, 184, 0.16);
+}
+
+/* 3D Keycap Base Shell (provides physical side walls & bottom bevel) */
+.km-keycap {
+  position: relative;
+  user-select: none;
+  cursor: pointer;
+  transition: transform 65ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 65ms ease, filter 90ms ease;
+  transform: translateY(0px);
+}
+
+.km-keycap::before {
+  /* Subtle outer side-wall bevel */
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.14) 0%, rgba(0, 0, 0, 0.28) 100%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.km-keycap-face {
+  /* Sculpted inner keycap top dish */
+  position: absolute;
+  z-index: 1;
+  transition: transform 65ms ease, background 120ms ease;
+}
+
+/* Keycap Profiles */
+.km-profile-oem .km-keycap-face {
+  inset: 3px 4px 7px 4px;
+  border-radius: 5px;
+}
+
+.km-profile-cherry .km-keycap-face {
+  inset: 2.5px 3.5px 6px 3.5px;
+  border-radius: 4px;
+}
+
+.km-profile-sa .km-keycap-face {
+  inset: 3px 4.5px 8px 4.5px;
+  border-radius: 7px;
+}
+
+.km-profile-xda .km-keycap-face {
+  inset: 2px 3px 4px 3px;
+  border-radius: 6px;
+}
+
+.km-keycap-pressed {
+  transform: translateY(3.5px) scale(0.985) !important;
+}
+
+.km-keycap-pressed .km-keycap-face {
+  filter: brightness(1.12);
+}
+
+@keyframes kmRgbBreathing {
+  0%, 100% { opacity: 0.38; }
+  50% { opacity: 0.96; }
+}
+
+@keyframes kmRgbRainbowShift {
+  0% { filter: hue-rotate(0deg); }
+  100% { filter: hue-rotate(360deg); }
+}
+
+.km-rgb-breathing {
+  animation: kmRgbBreathing var(--km-rgb-duration, 3s) ease-in-out infinite;
+}
+
+.km-rgb-spectrum {
+  animation: kmRgbRainbowShift var(--km-rgb-duration, 5s) linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .km-bg-animated-gradient,
+  .km-rgb-breathing,
+  .km-rgb-spectrum {
+    animation: none !important;
+  }
+  .km-keycap,
+  .km-keyboard-chassis {
+    transition: none !important;
+  }
+}
+
+.km-reduce-motion * {
+  animation-duration: 0.001ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.001ms !important;
+}
+
+/* Custom sleek scrollbars */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.24);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(148, 163, 184, 0.4);
+}

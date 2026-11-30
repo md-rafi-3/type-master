@@ -1,0 +1,6 @@
+{
+  "name": "KEYMASTER – Ultimate Typing Academy",
+  "description": "Master Every Key. Unlock Your Speed. Gamified touch-typing academy with an interactive 3D mechanical keyboard simulator, RGB lighting, mechanical switch audio, personalized analytics, and cloud-synced profiles.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
